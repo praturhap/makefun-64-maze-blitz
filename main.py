@@ -4,6 +4,12 @@ import sys
 _TABLE = bytes(1 if i == 35 else 0 for i in range(256))  # '#' -> 1, rest -> 0
 
 
+# Grid layout: rows are joined by a single '#' separator, with W = C + 1 '#'
+# cells in front and behind, so the flat array is (R + 2) rows of width W and
+# every neighbour (+-1, +-W) is a valid index that needs no bounds check.
+# Meeting rule: cells are marked 2 (reached from S) or 3 (reached from E). When
+# expanding a cell whose neighbour carries the other side's mark, the shortest
+# path is exactly depthA + depthB + 1 steps (steps, not cells on the path).
 def solve(rows, R, C):
     W = C + 1
     raw = b'#' * W + b'#'.join(rows) + b'#' * (W + 1)
